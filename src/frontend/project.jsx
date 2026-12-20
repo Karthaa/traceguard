@@ -32,8 +32,8 @@ function Matrix({ rows }) {
     <DynamicTable
       head={{
         cells: [
-          { key: 'req', content: 'Requirement', width: 12 },
-          { key: 'summary', content: 'Summary', width: 40 },
+          { key: 'req', content: 'Requirement', width: 13 },
+          { key: 'summary', content: 'Summary', width: 39 },
           { key: 'risks', content: 'Mitigates risks', width: 16 },
           { key: 'tests', content: 'Verified by', width: 16 },
           { key: 'state', content: 'Status', width: 16 },
@@ -63,17 +63,19 @@ function Gaps({ gaps }) {
     <DynamicTable
       head={{
         cells: [
-          { key: 'sev', content: 'Severity', width: 10 },
-          { key: 'issue', content: 'Issue', width: 36 },
-          { key: 'gap', content: 'Gap', width: 28 },
-          { key: 'fix', content: 'How to fix', width: 26 },
+          { key: 'sev', content: 'Severity', width: 9 },
+          { key: 'issue', content: 'Issue', width: 10 },
+          { key: 'summary', content: 'Summary', width: 31 },
+          { key: 'gap', content: 'Gap', width: 25 },
+          { key: 'fix', content: 'How to fix', width: 25 },
         ],
       }}
       rows={gaps.map((g, i) => ({
         key: `${g.key}-${g.type}-${i}`,
         cells: [
           { key: 'sev', content: <Lozenge appearance={SEVERITY_LOZENGE[g.severity]}>{g.severity}</Lozenge> },
-          { key: 'issue', content: <Inline space="space.100"><IssueLink issueKey={g.key} /><Text>{g.summary}</Text></Inline> },
+          { key: 'issue', content: <IssueLink issueKey={g.key} /> },
+          { key: 'summary', content: g.summary },
           {
             key: 'gap',
             content: g.tests ? `${g.title} (re-run ${g.tests.join(', ')})` : g.title,
