@@ -18,7 +18,7 @@ export const VERDICT = {
   'audit-ready': { appearance: 'success', label: 'Audit ready' },
   'needs-work': { appearance: 'moved', label: 'Needs work' },
   'not-ready': { appearance: 'removed', label: 'Not ready' },
-  empty: { appearance: 'default', label: 'No traced items yet' },
+  empty: { appearance: 'default', label: 'Not started' },
 };
 
 export function StateLozenge({ state }) {

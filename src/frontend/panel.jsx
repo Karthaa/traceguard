@@ -5,6 +5,8 @@ import ForgeReconciler, {
 import { invoke } from '@forge/bridge';
 import { StateLozenge, KeyList } from './common';
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 const ROLE_LABEL = { requirement: 'Requirement', risk: 'Risk', test: 'Test' };
 
 function App() {
@@ -87,7 +89,7 @@ function App() {
         <Stack space="space.050">
           <Heading as="h5">If this changes</Heading>
           <Text>
-            {`${impact.impacted.requirement.length} requirements, ${impact.impacted.risk.length} risks and ${impact.impacted.test.length} tests are connected. `}
+            {`${plural(impact.impacted.requirement.length, 'requirement')}, ${plural(impact.impacted.risk.length, 'risk')} and ${plural(impact.impacted.test.length, 'test')} are connected. `}
             {impact.retest.length ? `Passed tests to re-run: ${impact.retest.join(', ')}.` : 'No passed tests would need a re-run.'}
           </Text>
         </Stack>

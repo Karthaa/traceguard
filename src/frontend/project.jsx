@@ -32,11 +32,11 @@ function Matrix({ rows }) {
     <DynamicTable
       head={{
         cells: [
-          { key: 'req', content: 'Requirement' },
-          { key: 'summary', content: 'Summary' },
-          { key: 'risks', content: 'Mitigates risks' },
-          { key: 'tests', content: 'Verified by' },
-          { key: 'state', content: 'Status' },
+          { key: 'req', content: 'Requirement', width: 12 },
+          { key: 'summary', content: 'Summary', width: 40 },
+          { key: 'risks', content: 'Mitigates risks', width: 16 },
+          { key: 'tests', content: 'Verified by', width: 16 },
+          { key: 'state', content: 'Status', width: 16 },
         ],
       }}
       rows={rows.map((r) => ({
@@ -63,10 +63,10 @@ function Gaps({ gaps }) {
     <DynamicTable
       head={{
         cells: [
-          { key: 'sev', content: 'Severity' },
-          { key: 'issue', content: 'Issue' },
-          { key: 'gap', content: 'Gap' },
-          { key: 'fix', content: 'How to fix' },
+          { key: 'sev', content: 'Severity', width: 10 },
+          { key: 'issue', content: 'Issue', width: 36 },
+          { key: 'gap', content: 'Gap', width: 28 },
+          { key: 'fix', content: 'How to fix', width: 26 },
         ],
       }}
       rows={gaps.map((g, i) => ({
