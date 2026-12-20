@@ -1,0 +1,114 @@
+modules:
+  jira:projectPage:
+    - key: traceguard-project-page
+      resource: project-page
+      resolver:
+        function: resolver
+      render: native
+      title: TraceGuard
+      icon: resource:assets;icon.svg
+  jira:issuePanel:
+    - key: traceguard-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+      title: TraceGuard trace
+      icon: resource:assets;icon.svg
+  rovo:agent:
+    - key: traceguard-agent
+      name: TraceGuard Audit Assistant
+      description: Finds traceability gaps between requirements, risks and tests in Jira and helps regulated teams get audit ready.
+      icon: resource:assets;icon.svg
+      prompt: resource:agent-prompt;prompt.txt
+      conversationStarters:
+        - How audit ready is this project?
+        - Which high severity gaps should we fix first?
+        - What needs re-testing if this issue changes?
+        - Write the traceability report for our auditor
+      followUpPrompt: Suggest the single most useful next step to close a traceability gap.
+      actions:
+        - get-audit-readiness
+        - list-trace-gaps
+        - trace-issue
+        - get-audit-report
+  action:
+    - key: get-audit-readiness
+      name: Get audit readiness
+      function: action-readiness
+      actionVerb: GET
+      description: Returns the audit readiness score, coverage percentages and top traceability gaps for a Jira project. Use when the user asks how ready, compliant or covered a project is.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key such as GLUCO. Leave empty to use the project the user is viewing.
+    - key: list-trace-gaps
+      name: List traceability gaps
+      function: action-gaps
+      actionVerb: GET
+      description: Lists every traceability gap in a Jira project (untested requirements, requirements changed after verification, risks without verified controls, orphan tests) with a fix for each. Optionally filter by severity.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key. Leave empty to use the current project.
+        severity:
+          title: Severity
+          type: string
+          required: false
+          description: Optional filter, one of high, medium or low.
+    - key: trace-issue
+      name: Trace an issue
+      function: action-trace
+      actionVerb: GET
+      description: Shows the requirements, risks and tests linked to one Jira issue, its verification state, and the impact of changing it, including which passed tests must be re-run.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key such as GLUCO-12. Leave empty to use the issue the user is viewing.
+    - key: get-audit-report
+      name: Get audit report
+      function: action-report
+      actionVerb: GET
+      description: Returns a plain text audit readiness report with the full traceability matrix and gap list for a Jira project, suitable for an auditor or design history file.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key. Leave empty to use the current project.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: action-readiness
+      handler: index.actionReadiness
+    - key: action-gaps
+      handler: index.actionListGaps
+    - key: action-trace
+      handler: index.actionIssueTrace
+    - key: action-report
+      handler: index.actionAuditReport
+resources:
+  - key: project-page
+    path: src/frontend/project.jsx
+  - key: issue-panel
+    path: src/frontend/panel.jsx
+  - key: assets
+    path: static/assets
+  - key: agent-prompt
+    path: static/agent
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
