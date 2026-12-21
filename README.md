@@ -2,6 +2,8 @@
 
 **Audit-ready traceability for regulated software teams, inside Jira, with a Rovo agent that explains every gap.**
 
+[Watch the 2-minute demo video](https://youtu.be/x-M63hoxSq4) | [Codegeist 2026 entry on Devpost](https://devpost.com/software/traceguard-uztw59)
+
 Teams that build medical-device, automotive or avionics software must prove that every requirement is verified by a test and every risk is mitigated by a verified control (IEC 62304, ISO 14971, ISO 13485, FDA design controls, ISO 26262). Most teams keep this proof in a spreadsheet that is out of date the day after it is exported. The worst failure is silent: a requirement is edited after its test passed, and nobody re-runs the test.
 
 TraceGuard builds the trace live from the Jira issues and links a team already has, and catches that silent failure.
