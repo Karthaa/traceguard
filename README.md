@@ -65,7 +65,7 @@ forge deploy
 forge install --demo-site --product jira   # demo sites include Rovo
 ```
 
-Open any Jira project, choose **TraceGuard** in the project sidebar, and press **Load medical-device demo**. Open Rovo chat, pick **TraceGuard Audit Assistant**, and ask how audit ready the project is.
+Open any Jira project, choose the **TraceGuard** tab at the top of the project (in company-managed projects you may need to click **+** next to the tabs, choose **Apps > TraceGuard** and add it to the navigation), and press **Load medical-device demo**. Open Rovo chat, pick **TraceGuard Audit Assistant**, and ask how audit ready the project is.
 
 ## Limits
 

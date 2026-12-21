@@ -54,13 +54,13 @@ TraceGuard is a Forge app (Node.js 22 runtime) that integrates with Jira and Rov
 The TraceGuard Audit Assistant is a `rovo:agent` with four actions: `get-audit-readiness`, `list-trace-gaps` (optional severity filter), `trace-issue` (verification state and change impact) and `get-audit-report`. Each action is a Forge function that runs the same deterministic trace engine as the UI, as the asking user. Inputs are optional and fall back to the project or issue the user is viewing (from the Rovo context). The agent prompt grounds it in IEC 62304 and ISO 14971 terms, tells it to always call an action rather than guess, to lead with high-severity gaps, and to say that it prepares for audits but does not certify compliance. Conversation starters cover the four jobs an auditor or QA lead actually does.
 
 ## Setup instructions for judges
-1. Open the installation link and install TraceGuard on your Jira site (Rovo must be enabled for the agent).
-2. Open any Jira project (company-managed or team-managed) and choose **TraceGuard** in the project sidebar (Apps section).
+1. Open the installation link above and install TraceGuard on your Jira site (Rovo must be enabled for the agent; Forge demo sites from `forge site provision` include it).
+2. Open any Jira project (company-managed or team-managed) and choose the **TraceGuard** tab at the top of the space (it may be under **More**). If the tab is not there, which is common in company-managed projects, click **+** at the end of the tabs, choose **Apps > TraceGuard** and add it to the navigation.
 3. If the project has no traced issues, press **Load medical-device demo**. It creates 13 issues labelled `tg-requirement`, `tg-risk` and `tg-test`, links them with the standard "Relates" link type, moves three tests to Done, signs them off, then edits one requirement to show suspect-link detection. Press **Refresh** if the matrix looks incomplete (Jira search can lag a few seconds).
-4. Open any of the demo issues to see the **TraceGuard trace** panel. On a test issue, press **Sign off** to record a new baseline.
-5. Open Rovo chat, choose **TraceGuard Audit Assistant**, and try the conversation starters.
+4. Open a demo issue, for example the occlusion alarm test, click the **Apps** button under the issue title and choose **TraceGuard trace** to add the panel. On a test issue, press **Sign off** to record a new baseline.
+5. Open Rovo chat (Ask Rovo), switch the agent to **TraceGuard Audit Assistant**, and try the conversation starters. On an issue page it uses that issue's project automatically.
 6. To use your own issues instead, add the three labels and link the issues with any link type.
 
-**Installation link:** <add after `forge deploy -e production` and enabling sharing in the developer console>
+**Installation link:** provided in the Devpost submission form.
 **Demo video:** <YouTube link>
 **Source code:** https://github.com/Karthaa/traceguard
